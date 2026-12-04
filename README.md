@@ -22,8 +22,8 @@ docker compose up --build
 
 Dashboard: http://localhost:8501 · API docs: http://localhost:8000/docs
 
-> The Docker files have not been run yet (Docker was not installed on the build machine); the
-> CI workflow will run them after the first push.
+> The Docker Compose setup, including the sample data load, builds and passes a smoke test in
+> GitHub Actions (Ubuntu). It has not been run on a local machine.
 > `make run` was tested from a fresh copy of the repository.
 
 ## Architecture

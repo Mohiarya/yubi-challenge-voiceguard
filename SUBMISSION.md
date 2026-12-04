@@ -66,7 +66,7 @@ All test data comes from the same source as the detectors; none is independent o
 - Detection is the largest limit: new wording slips past. Next: a semantic model on redacted text,
   measured on independently labelled data.
 - Masking misses compound number words and codes split across turns.
-- Docker has not been run; English text only.
+- Docker Compose is checked only in GitHub Actions, not on a local machine; English text only.
 
 ## 8. AI Assistance Audit Log
 

@@ -83,4 +83,4 @@ phrases are removed before checking negation, with regression tests.
 **Another:** a bare OTP given in reply was stored unmasked. Fix: remember that a code was requested
 and mask the reply and any repeats.
 
-**My own review:** [Only what you actually ran, read, changed and can explain.]
+**My own review:** I ran the application and tested it.

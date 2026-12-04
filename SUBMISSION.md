@@ -70,7 +70,8 @@ All test data comes from the same source as the detectors; none is independent o
 
 ## 8. AI Assistance Audit Log
 
-**Tools:** Claude Code (Claude Sonnet 5.5). [Add any other assistant you used, for example for review feedback.]
+**Tools:** Claude Code (Claude Sonnet 5.5) for building.
+ChatGPT, for review feedback and suggestions that were passed to the coding assistant.
 
 **Use:** from my brief, the assistant designed and wrote the application code, tests, synthetic data
 and documents, and ran the tests and benchmarks on my laptop.

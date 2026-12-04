@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+pydantic
+sqlalchemy
+psycopg[binary]
+python-multipart
+scikit-learn
+streamlit
+pandas
+altair
+requests
+httpx
+pytest
+hypothesis

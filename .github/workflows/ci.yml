@@ -1,0 +1,27 @@
+name: ci
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+
+  docker:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up --build --detach --wait --wait-timeout 240 api dashboard db
+      - name: Smoke test API, PostgreSQL and dashboard
+        run: |
+          curl -fsS http://127.0.0.1:8000/health
+          curl -fsS -F file=@sample_data/conversations.jsonl http://127.0.0.1:8000/api/v1/uploads
+          curl -fsS http://127.0.0.1:8000/api/v1/stats | grep -q '"total_conversations":20'
+          curl -fsS --retry 20 --retry-delay 3 --retry-all-errors http://127.0.0.1:8501/_stcore/health
+      - if: failure()
+        run: docker compose logs
